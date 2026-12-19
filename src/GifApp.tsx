@@ -3,22 +3,32 @@ import SearchBar from "./shared/components/SearchBar"
 import { mockGifs } from "./mock-data/gifs.mock"
 import { CustomHeader } from "./shared/components/customHeader"
 import { GifList } from "./gifs/components/GifList"
+import { useState } from "react"
 
 
 export const GifApp = () => {
+    const [previousTerms, setPreviousTerms] = useState(['dragon ball z'])
+
+    const handleTermClick = (term: string) => {
+        console.log({ term })
+    }
+
+    const handleSearch = (query: string) => {
+        console.log({ query })
+    }
+
     return (
         <>
             {/* Header */}
             <CustomHeader title="Buscador de GIFs" description="Descubre y comparte el GIF perfecto" />
 
             {/* Search */}
-            <SearchBar placeholder="Busca lo que quieras" />
+            <SearchBar placeholder="Busca lo que quieras" onQuery={handleSearch} />
             {/* Busquedas previas */}
-            <PreviousSearches searches={['Goku', 'Dragon Ball']} />
+            <PreviousSearches searches={previousTerms} onClickLabel={handleTermClick} />
 
             {/* GIFs */}
-            <GifList  gifs={mockGifs}/>
+            <GifList gifs={mockGifs} />
         </>
     )
 }
- 
