@@ -7,6 +7,5 @@ import { GifApp } from "./GifApp";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <GifApp />
-    {/*     <MyCounterApp /> */}
   </StrictMode>,
 );
