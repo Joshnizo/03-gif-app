@@ -1,18 +1,21 @@
 import PreviousSearches from "./gifs/components/PreviousSearches";
 import SearchBar from "./shared/components/SearchBar";
-import { mockGifs } from "./mock-data/gifs.mock";
 import { CustomHeader } from "./shared/components/customHeader";
 import { GifList } from "./gifs/components/GifList";
 import { useState } from "react";
+import { getGifsByQuery } from "./gifs/actions/get-gif-by-query.actions";
+import type { Gif } from "./gifs/interfaces/gif.interface";
 
 export const GifApp = () => {
-  const [previousTerms, setPreviousTerms] = useState(["dragon ball z"]);
+  //muy importante es especificar el tipado de cada estado 
+  const [previousTerms, setPreviousTerms] = useState<string[]>([]);
+  const [gifs, setGifs] = useState<Gif[]>([]);
 
   const handleTermClick = (term: string) => {
     console.log({ term });
   };
 
-  const handleSearch = (query: string) => {
+  const handleSearch = async (query: string) => {
     query = query.trim().toLocaleLowerCase();
 
     if (query.length === 0) return;
@@ -20,6 +23,11 @@ export const GifApp = () => {
     if (previousTerms.includes(query)) return;
     /* if (previousTerms.length <= 8) {return;} else {setPreviousTerms((prev) => [...prev, query]);}*/
     setPreviousTerms((prev) => [query, ...prev].slice(0,8))
+
+    const gifs = await getGifsByQuery(query);
+
+    setGifs(gifs)
+
   };
 
   return (
@@ -39,7 +47,7 @@ export const GifApp = () => {
       />
 
       {/* GIFs */}
-      <GifList gifs={mockGifs} />
+      <GifList gifs={gifs} />
     </>
   );
 };
