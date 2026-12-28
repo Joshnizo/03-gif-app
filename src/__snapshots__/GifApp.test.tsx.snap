@@ -9,7 +9,7 @@ exports[`GifApp > should render component properly  1`] = `
       Buscador de GIFs
     </h1>
     <p>
-      Descubre y comparte el Gif perfecto
+      Descubre y comparte el GIF perfecto
     </p>
   </div>
   <div
