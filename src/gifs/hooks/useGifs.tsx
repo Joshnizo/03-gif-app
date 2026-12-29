@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+ import { useRef, useState } from "react";
 import type { Gif } from "../interfaces/gif.interface";
 import { getGifsByQuery } from "../actions/get-gif-by-query.actions";
 //para insertar en memoria los gifs se toma el valor del query y a ese === query se insertan los gifs a esta variable
@@ -37,7 +37,7 @@ export const useGifs = () => {
 
     //En la posicion del arreglo de ese query, se insertan los GIF
     gifCache.current[query] = gifs;
-    console.log(gifCache)
+    /* console.log(gifCache) */
   };
   return {
     //properties
