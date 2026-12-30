@@ -25,10 +25,14 @@ describe("usegIFS", () => {
 
     await act(() => result.current.handleTermClick("goku"));
 
-    expect(result.current.gifs.length).toBe(10)
+    expect(result.current.gifs.length).toBe(10);
   });
 
-  test('should return a list of gifs from cache', () => { 
-    
-   })
+  test("should return a list of gifs from cache", async () => {
+    const { result } = renderHook(() => useGifs());
+
+    await act(() => result.current.handleTermClick("goku"));
+
+    expect(result.current.gifs.length).toBe(10);
+  });
 });
