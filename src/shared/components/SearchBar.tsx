@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
 interface SearchBarProps {
-  placeholder: string;
+  placeholder?: string;
   onQuery: (query: string) => void;
 }
 
-const SearchBar = ({ placeholder = "Buscar ", onQuery }: SearchBarProps) => {
+const SearchBar = ({ placeholder = "Buscar", onQuery }: SearchBarProps) => {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
